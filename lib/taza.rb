@@ -1,3 +1,5 @@
+require 'active_support/all'
+require 'rspec'
 require 'taza/page'
 require 'taza/site'
 require 'taza/browser'
@@ -9,6 +11,7 @@ require 'extensions/object'
 require 'extensions/string'
 require 'extensions/hash'
 require 'extensions/array'
+require 'formatters/failing_examples_formatter'
 
 module ForwardInitialization
   module ClassMethods
@@ -21,4 +24,3 @@ module ForwardInitialization
     klass.extend(ClassMethods)
   end
 end
-
