@@ -1,0 +1,7 @@
+require 'rubygems'
+
+module <%= site_name.camelize %>
+  class <%= partial_name.camelize %> < ::Taza::Page
+
+  end
+end

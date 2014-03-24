@@ -1,5 +1,6 @@
 require 'active_support/all'
 require 'rspec'
+require 'taza/version'
 require 'taza/page'
 require 'taza/site'
 require 'taza/browser'
@@ -12,6 +13,13 @@ require 'extensions/string'
 require 'extensions/hash'
 require 'extensions/array'
 require 'formatters/failing_examples_formatter'
+
+#generators
+require_relative '../lib/taza/generators/project_generator'
+require_relative '../lib/taza/generators/site_generator'
+require_relative '../lib/taza/generators/page_generator'
+require_relative '../lib/taza/generators/partial_generator'
+require_relative '../lib/taza/generators/flow_generator'
 
 module ForwardInitialization
   module ClassMethods
