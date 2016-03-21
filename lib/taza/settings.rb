@@ -21,9 +21,12 @@ module Taza
     def self.config_folder # :nodoc:
       File.join(path,'config')
     end
-    
+
     def self.site_file(site_name) # :nodoc:
-      YAML.load_file(File.join(config_folder,"#{site_name.underscore}.yml"))[ENV['TAZA_ENV']]
+      yaml_file = YAML.load_file(File.join(config_folder, "#{site_name.underscore}.yml"))
+      yaml_file.fetch(ENV['TAZA_ENV']) do
+        fail "TAZA_ENV = #{ENV['TAZA_ENV']} not found in #{site_name.underscore}.yml. Please enter one of these environment names: #{yaml_file.keys}"
+      end
     end
 
     def self.path # :nodoc:
